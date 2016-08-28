@@ -75,7 +75,7 @@ fi
 
 # Serial batch (standard bootstrap)
 
-Expected mean is 0.5, and expected standard error on the mean is sqrt(1/12)/sqrt(n_data) = 0.00289.
+Expected mean is 0.5, and expected standard error on the mean is sqrt(1/12)/sqrt(n_data) = 0.000913.
 
 ```bash
 time cat data.txt | innerbatchcmd > pyboot_out0.txt
