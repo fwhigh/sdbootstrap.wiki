@@ -11,9 +11,9 @@ Following is bash.
 This determines the number of simulated data points, number of bootstrap iterations, number of jobs and block size.
 
 ```bash
-n_data=10000
+n_data=100000
 n_boot=200
-ss_rate=0
+ss_rate=1
 njobs=6
 blocksize=$(awk -v n_data=$n_data -v njobs=$njobs 'BEGIN { print 107/10000*n_data/njobs"k" }')
 ```
@@ -74,6 +74,8 @@ fi
 ```
 
 # Serial batch (standard bootstrap)
+
+Expected mean is 0.5, and expected standard error on the mean is sqrt(1/12)/sqrt(n_data) = 0.00289.
 
 ```bash
 time cat data.txt | innerbatchcmd > pyboot_out0.txt
