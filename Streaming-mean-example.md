@@ -123,7 +123,7 @@ cut -d' ' -f 3,4 pyboot_out4.txt | mean_stddev 0 $ss_rate
 
 ```bash
 time parallel --pipepart --jobs $njobs --block $blocksize -a data.txt inneronlinecmd | \
- oblb_outer.py > pyboot_out5.txt
+ sdbootstrap_outer.py > pyboot_out5.txt
 cat data.txt | mean_stddev $n_data 1
 cut -d' ' -f 3,4 pyboot_out5.txt | mean_stddev 0 $ss_rate
 ```
