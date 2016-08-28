@@ -104,7 +104,7 @@ cut -d' ' -f 3,4 pyboot_out2.txt | mean_stddev 0 $ss_rate
 # serial online
 
 ```bash
-time parallel --pipepart --jobs 1 -a data.txt inneronlinecmd \
+time parallel --pipepart --jobs 1 --block 10M -a data.txt inneronlinecmd \
  > pyboot_out3.txt
 cat data.txt | mean_stddev $n_data 1
 cut -d' ' -f 3,4 pyboot_out3.txt | mean_stddev 0 $ss_rate
