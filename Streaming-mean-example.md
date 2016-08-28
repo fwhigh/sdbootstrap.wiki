@@ -83,7 +83,7 @@ cat data.txt | mean_stddev $n_data 1
 cut -d' ' -f 3,4 pyboot_out0.txt | mean_stddev 0 $ss_rate
 ```
 
-# Serial chained batch
+# Chunked serial batch
 
 ```bash
 time parallel --pipepart --jobs 1 --block $blocksize -a data.txt innerbatchcmd | \
@@ -101,7 +101,7 @@ cat data.txt | mean_stddev $n_data 1
 cut -d' ' -f 3,4 pyboot_out2.txt | mean_stddev 0 $ss_rate
 ```
 
-# serial online
+# Serial online
 
 ```bash
 time cat data.txt | inneronlinecmd \
@@ -110,7 +110,7 @@ cat data.txt | mean_stddev $n_data 1
 cut -d' ' -f 3,4 pyboot_out3.txt | mean_stddev 0 $ss_rate
 ```
 
-# serial chained online
+# Chunked serial online
 
 ```bash
 time parallel --pipepart --jobs 1 --block $blocksize -a data.txt inneronlinecmd | \
