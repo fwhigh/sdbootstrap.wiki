@@ -80,7 +80,7 @@ Expected mean is 0.5, and expected standard error on the mean is sqrt(1/12)/sqrt
 ```bash
 time cat data.txt | innerbatchcmd > pyboot_out0.txt
 cat data.txt | mean_stddev $n_data 1
-cut -d' ' -f 3,4 pyboot_out0.txt | mean_stddev 0 1
+cut -d' ' -f 3,4 pyboot_out0.txt | mean_stddev 0 $ss_rate
 ```
 
 # Serial chained batch
@@ -89,7 +89,7 @@ cut -d' ' -f 3,4 pyboot_out0.txt | mean_stddev 0 1
 time parallel --pipepart --jobs 1 --block $blocksize -a data.txt innerbatchcmd | \
  sdbootstrap_outer.py > pyboot_out1.txt
 cat data.txt | mean_stddev $n_data 1
-cut -d' ' -f 3,4 pyboot_out1.txt | mean_stddev 0 1
+cut -d' ' -f 3,4 pyboot_out1.txt | mean_stddev 0 $ss_rate
 ```
 
 # Parallel batch
@@ -98,7 +98,7 @@ cut -d' ' -f 3,4 pyboot_out1.txt | mean_stddev 0 1
 time parallel --pipepart --jobs $njobs --block $blocksize -a data.txt innerbatchcmd | \
  sdbootstrap_outer.py > pyboot_out2.txt
 cat data.txt | mean_stddev $n_data 1
-cut -d' ' -f 3,4 pyboot_out2.txt | mean_stddev 0 1
+cut -d' ' -f 3,4 pyboot_out2.txt | mean_stddev 0 $ss_rate
 ```
 
 # serial online
@@ -107,7 +107,7 @@ cut -d' ' -f 3,4 pyboot_out2.txt | mean_stddev 0 1
 time parallel --pipepart --jobs 1 -a data.txt inneronlinecmd \
  > pyboot_out3.txt
 cat data.txt | mean_stddev $n_data 1
-cut -d' ' -f 3,4 pyboot_out3.txt | mean_stddev 0 1
+cut -d' ' -f 3,4 pyboot_out3.txt | mean_stddev 0 $ss_rate
 ```
 
 # serial chained online
@@ -116,7 +116,7 @@ cut -d' ' -f 3,4 pyboot_out3.txt | mean_stddev 0 1
 time parallel --pipepart --jobs 1 --block $blocksize -a data.txt inneronlinecmd | \
  sdbootstrap_outer.py > pyboot_out4.txt
 cat data.txt | mean_stddev $n_data 1
-cut -d' ' -f 3,4 pyboot_out4.txt | mean_stddev 0 1
+cut -d' ' -f 3,4 pyboot_out4.txt | mean_stddev 0 $ss_rate
 ```
 
 # Parallel online
@@ -125,5 +125,5 @@ cut -d' ' -f 3,4 pyboot_out4.txt | mean_stddev 0 1
 time parallel --pipepart --jobs $njobs --block $blocksize -a data.txt inneronlinecmd | \
  oblb_outer.py > pyboot_out5.txt
 cat data.txt | mean_stddev $n_data 1
-cut -d' ' -f 3,4 pyboot_out5.txt | mean_stddev 0 1
+cut -d' ' -f 3,4 pyboot_out5.txt | mean_stddev 0 $ss_rate
 ```
