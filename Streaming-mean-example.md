@@ -44,7 +44,7 @@ This is the inner bootstrap command.
 
 ```bash
 function inneronlinecmd () {
-    oblb_inner.py --online_update WeightedMeanUpdater ;
+    sdbootstrap_inner.py --online_update WeightedMeanUpdater ;
 }
 export -f inneronlinecmd
 ```
@@ -53,7 +53,7 @@ This is the outer bootstrap command.
 
 ```bash
 function innerbatchcmd () {
-    oblb_inner.py --batch_update WeightedMeanUpdater ;
+    sdbootstrap_inner.py --batch_update WeightedMeanUpdater ;
 }
 export -f innerbatchcmd
 ```
@@ -86,7 +86,7 @@ cut -d' ' -f 2,3 pyboot_out0.txt | mean_stddev 0 1
 
 ```bash
 time parallel --pipepart --jobs 1 --block $blocksize -a data.txt innerbatchcmd | \
- oblb_outer.py > pyboot_out1.txt
+ sdbootstrap_outer.py > pyboot_out1.txt
 cat data.txt | mean_stddev $n_data 1
 cut -d' ' -f 2,3 pyboot_out1.txt | mean_stddev 0 1
 ```
@@ -95,7 +95,7 @@ cut -d' ' -f 2,3 pyboot_out1.txt | mean_stddev 0 1
 
 ```bash
 time parallel --pipepart --jobs $njobs --block $blocksize -a data.txt innerbatchcmd | \
- oblb_outer.py > pyboot_out2.txt
+ sdbootstrap_outer.py > pyboot_out2.txt
 cat data.txt | mean_stddev $n_data 1
 cut -d' ' -f 2,3 pyboot_out2.txt | mean_stddev 0 1
 ```
@@ -113,7 +113,7 @@ cut -d' ' -f 2,3 pyboot_out3.txt | mean_stddev 0 1
 
 ```bash
 time parallel --pipepart --jobs 1 --block $blocksize -a data.txt inneronlinecmd | \
- oblb_outer.py > pyboot_out4.txt
+ sdbootstrap_outer.py > pyboot_out4.txt
 cat data.txt | mean_stddev $n_data 1
 cut -d' ' -f 2,3 pyboot_out4.txt | mean_stddev 0 1
 ```
